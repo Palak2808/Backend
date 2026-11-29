@@ -1,5 +1,6 @@
-require('dotenv').config();
-const express = require ('express');
+// require('dotenv').config();
+import express from 'express'; //module js
+// import cors from "cors"
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -39,18 +40,53 @@ const githubData = {
   "updated_at": "2026-06-17T11:33:02Z"
 }
 
+app.get('/', (req, res) => {
+  res.send('Server is running');
+});
+
 app.get("/github",(req,res)=>{
   res.json(githubData)
 })
-
-app.get('/', (req, res) => {
-  res.send('Hello, World!');
-});
 
 app.get("/twitter", (req, res) => {
   res.send("Twitter page");
 });
 
-app.listen(process.env.PORT, () => {
+//get a  list of 5 jokes
+
+app.get("/api/jokes", (req, res) => {
+const jokes=[
+  {
+    id:1,
+    title:"Joke 1",
+    content:"Why did the scarecrow win an award? Because he was outstanding in his field!"
+  },
+    {
+    id:1,
+    title:"Joke 1",
+    content:"Why did the scarecrow win an award? Because he was outstanding in his field!"
+  },
+    {
+    id:1,
+    title:"Joke 1",
+    content:"Why did the scarecrow win an award? Because he was outstanding in his field!"
+  },
+    {
+    id:1,
+    title:"Joke 1",
+    content:"Why did the scarecrow win an award? Because he was outstanding in his field!"
+  },
+    {
+    id:1,
+    title:"Joke 1",
+    content:"Why did the scarecrow win an award? Because he was outstanding in his field!"
+  }, 
+]
+  res.send(jokes)
+})
+
+app.use(express.static('dist'))
+
+app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
